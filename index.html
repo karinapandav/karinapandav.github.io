@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karina Pandav Portfolio</title>
+<meta name="description" content="Karina Pandav, AI and Data Science undergraduate in Mumbai. AI agents, LLM pipelines and the backend code that checks them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE a personal site that behaves like a working tool
+   IDEA a labelled box: pink marks every step a model does, green every step code does
+   PICTURE the real study planner workflow, run by the visitor, filling a calendar
+   COLOUR white, emerald, pale pink, black; night is deep green-black
+   TYPE Schibsted Grotesk 800 and 400
+   LAYOUT title block and facts block on top, planner full width beneath; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0a0f0c,#eef7f1);--soft:light-dark(#48544d,#a9bdb1);--line:light-dark(#0a0f0c,#3b5547);--hair:light-dark(#d5ddd8,#1d3529);--panel:light-dark(#fff,#0a2117);--link:light-dark(#006b44,#4fdba5);--bad:light-dark(#b3123f,#ff9db5);--g:#00a86b;--p:#ffd6e0;--k:#0a0f0c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,56px)}
+h2{font-size:clamp(30px,3.3vw,42px)}
+h3{font-size:21px;line-height:1.25;font-weight:800}
+a{color:var(--link);text-underline-offset:3px}
+p{max-width:66ch}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(40px,5vw,72px) max(4vw,16px)}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:8px;background:var(--p);color:var(--k);padding:8px;z-index:2}
+
+nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding:6px max(4vw,16px,(100vw - 1240px)/2);background:var(--k);color:#fff}
+nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+nav a:hover{text-decoration:underline}
+nav :focus-visible{outline-color:var(--p)}
+nav a:first-child{font-weight:800;margin-right:auto}
+
+.top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.top>div{padding:clamp(26px,3.2vw,46px) max(4vw,16px)}
+.top :focus-visible{outline-color:var(--k)}
+.top>.tg{padding-left:max(4vw,16px,(100vw - 1240px)/2)}
+.tg{background:var(--g);color:var(--k);display:grid;gap:16px;align-content:center}
+.tg p{font-size:18px;line-height:1.45;max-width:56ch;font-weight:500}
+.tp{background:var(--p);color:var(--k);display:grid;gap:18px;align-content:center}
+.tp dl{display:grid;gap:10px}
+.tp dt{font-size:14px}
+.tp dd{font-weight:800;font-size:18px;line-height:1.3}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:2px solid var(--k);background:var(--k);color:#fff;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#26332c}
+.btn.alt{background:transparent;color:var(--k)}
+.btn.alt:hover{background:#0a0f0c18}
+
+.run{padding-top:clamp(24px,3vw,40px)}
+.head{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:18px;height:18px;border:1.5px solid var(--line)}
+.pipe{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:2px solid var(--line)}
+.pipe li{position:relative;padding:10px 12px;font-size:14px;line-height:1.3;font-weight:700;color:var(--k);background:var(--g);border-left:2px solid var(--k);min-height:62px}
+.pipe li:first-child{border-left:0}
+.pipe li.m{background:var(--p)}
+.pipe small{display:block;font-weight:500;font-size:13px}
+.busy li{opacity:.35}
+.busy li.on{opacity:1}
+.plan{display:grid;grid-template-columns:270px minmax(0,1fr);border:2px solid var(--line);border-top:0}
+.ctl{padding:18px;display:grid;gap:14px;align-content:start;border-right:2px solid var(--line);background:var(--panel)}
+.ctl label,.ctl legend{font-weight:700;font-size:15px;padding:0}
+.ctl output{float:right;font-weight:800}
+.ctl fieldset{border:0;padding:0;margin:0}
+.ctl input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--g);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 12px;border:1.5px solid var(--line);cursor:pointer;font-size:14px}
+.chips input{accent-color:var(--g);width:17px;height:17px;margin:0}
+.ctl .btn:disabled{opacity:.5;cursor:default}
+.ctl .btn{align-self:end;background:var(--g);color:var(--k);border-color:var(--k)}
+.ctl .btn:hover{background:#12bd7d}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--bg);align-content:stretch;overflow:hidden}
+.day{background:var(--bg);box-shadow:0 0 0 1px var(--hair);padding:8px;display:grid;gap:6px;align-content:start;min-height:150px}
+.day b{font-size:14px}
+.day b span{font-weight:400;color:var(--soft)}
+.ses{padding:6px 7px;font-size:13px;line-height:1.25;border:1.5px solid var(--line);overflow-wrap:break-word}
+.ses strong{display:block}
+.ses.n{background:var(--ink);color:var(--bg)}
+.ses.r{background:transparent}
+.ses.q{border-style:dashed}
+.day.exam{background:var(--p);color:var(--k)}
+.exam b span{color:var(--k)}
+.note{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+.note p{max-width:80ch}
+
+.guard{background:var(--k);color:#f3f8f5;--soft:#b4c5bb;--link:#4fdba5;--line:#5b6e63;--hair:#2c3a32;--bad:#ff9db5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.lead{display:grid;gap:14px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.pre button{min-height:44px;padding:6px 14px;font-family:inherit;font-size:15px;font-weight:500;line-height:1.2;background:transparent;color:inherit;border:1.5px solid var(--line);cursor:pointer}
+.pre button:hover{border-color:var(--p)}
+.pre button[aria-pressed=true]{background:var(--p);color:var(--k);border-color:var(--p);font-weight:700}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line)}
+.bench>div{padding:18px}
+.bench>div+div{border-left:2px solid var(--line)}
+.bench label{display:block;font-weight:700;margin-bottom:8px}
+textarea{width:100%;height:284px;resize:vertical;font:16px/1.5 ui-monospace,Consolas,monospace;background:var(--p);color:var(--k);border:0;padding:14px;border-radius:0;display:block}
+.chk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.chk b{color:#4fdba5}
+.chk .no b{color:var(--bad)}
+.chk .idle{color:var(--soft)}
+.chk .idle b{color:inherit;font-weight:400}
+.ver{margin-top:14px;padding:12px 14px;font-weight:700;color:var(--k);background:var(--g);overflow-wrap:anywhere}
+.ver.no{background:var(--p)}
+.win{position:relative;height:30px;margin-top:16px;background:var(--hair)}
+.win i{position:absolute;top:0;bottom:0;left:12.5%;width:37.5%;background:#00a86b55;border-inline:2px solid var(--g)}
+.win em{position:absolute;left:0;top:10px;height:10px;background:var(--p)}
+.tick{position:relative;height:22px;font-size:13px;color:var(--soft)}
+.tick span{white-space:nowrap;position:absolute;transform:translateX(-50%)}
+
+.suv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;margin-bottom:28px}
+.suv img{width:100%;height:auto;display:block;border:2px solid var(--line)}
+.pts{display:grid;gap:10px}
+.pts li{padding-left:20px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--g)}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.links a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.more{border-top:2px solid var(--line);margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px clamp(24px,4vw,56px);padding:28px 0;border-bottom:2px solid var(--line)}
+.row>div{display:grid;gap:12px;align-content:start}
+
+.pink{background:var(--p);color:var(--k);--soft:#4b3138;--link:#00512f;--line:#0a0f0c;--hair:#e3a9b8}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom-width:2px}
+tbody th{width:27%}
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px);margin-top:26px}
+.bg>div{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:10px;align-content:start}
+footer{background:var(--g);color:var(--k)}
+footer a{color:var(--k)}
+footer :focus-visible{outline-color:var(--k)}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}
+footer .mail{font-weight:800;font-size:clamp(18px,2.3vw,26px);overflow-wrap:anywhere}
+footer .btn{color:#fff}
+footer .btn.alt{color:var(--k)}
+
+@media(max-width:1000px){
+#flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+#flow li:nth-child(n+5){border-top:2px solid var(--k)}
+#flow li:nth-child(5){border-left:0}
+.plan{grid-template-columns:minmax(0,1fr)}
+.ctl{border-right:0;border-bottom:2px solid var(--line);grid-template-columns:1fr 1fr;gap:12px 28px}
+.cal{grid-template-columns:repeat(4,minmax(0,1fr))}
+.suv{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+.top,.two,.bench,.row,.bg{grid-template-columns:minmax(0,1fr)}
+nav{gap:0 14px}
+nav a{font-size:14px}
+nav a:first-child{width:100%;margin:0}
+.ctl{grid-template-columns:minmax(0,1fr)}
+.pipe,#flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pipe li{border-top:2px solid var(--k)}
+.pipe li:nth-child(-n+2){border-top:0}
+.pipe li:nth-child(odd){border-left:0}
+.pipe li:last-child:nth-child(odd){grid-column:span 2}
+.cal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day{min-height:120px}
+.bench>div+div{border-left:0;border-top:2px solid var(--line)}
+textarea{font-size:16px;height:250px}
+thead{display:none}
+tr,th,td{display:block}
+tbody th{width:auto;border:0;padding-bottom:0}
+td{padding-top:4px}
+tbody th+td{border:0;padding-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference){.pipe li{transition:opacity .2s}.win em{transition:width .3s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<nav aria-label="Main">
+<a href="#top">Karina Pandav</a><a href="#guard">ClipForge</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<header class="top">
+<div class="tg">
+<h1>Karina Pandav builds AI agents, and the code that checks them.</h1>
+<p>A model can plan, choose and summarise. It can also return broken JSON. I build the whole path around it: prompts, validation, APIs and the tools that act on the answer.</p>
+</div>
+<div class="tp">
+<dl>
+<div><dt>Studying</dt><dd>B.Tech AI and Data Science, 9.26 CGPA, class of 2027</dd></div>
+<div><dt>Working</dt><dd>Developer intern at AIQNova, Mumbai</dd></div>
+<div><dt>Looking for</dt><dd>An AI agent or AI engineering internship</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="#contact">Contact me</a><a class="btn alt" href="https://github.com/karinapandav">GitHub</a></div>
+</div>
+</header>
+
+<section class="band run" aria-labelledby="h-run">
+<div class="in">
+<div class="head">
+<h2 id="h-run">My study planner agent: try a run</h2>
+<div class="key"><span><i style="background:var(--p)"></i>A model does this</span><span><i style="background:var(--g)"></i>Code does this</span></div>
+</div>
+<ol class="pipe" id="flow" style="--n:8">
+<li>Form<small>exam, subjects, hours</small></li>
+<li class="m">AI agent<small>writes the plan</small></li>
+<li>Parse<small>rejects bad JSON</small></li>
+<li>Loop<small>one session at a time</small></li>
+<li>Calendar<small>creates each event</small></li>
+<li>Build<small>rows and email</small></li>
+<li>Sheets<small>logs the plan</small></li>
+<li>Gmail<small>sends the schedule</small></li>
+</ol>
+<div class="plan">
+<form class="ctl" id="form">
+<div><label for="days">Days until the exam <output id="daysO" for="days">6</output></label><input type="range" id="days" min="5" max="13" value="6"></div>
+<div><label for="hrs">Hours free each day <output id="hrsO" for="hrs">4</output></label><input type="range" id="hrs" min="2" max="6" value="4"></div>
+<fieldset><legend>Subjects</legend><div class="chips" id="subs"></div></fieldset>
+<button class="btn" type="submit" id="go">Run the workflow</button>
+</form>
+<div class="cal" id="cal"></div>
+</div>
+<div class="note small">
+<p class="soft"><span id="sum" role="status"></span> This page replays the agent's planning rules in your browser. The real workflow uses an LLM on Groq to write the plan, then creates the events in Google Calendar.</p>
+<a href="https://github.com/karinapandav/AI_Study_Planner_Agent">See the n8n workflow on GitHub</a>
+</div>
+</div>
+</section>
+
+<section class="band guard" id="guard" aria-labelledby="h-guard">
+<div class="in">
+<div class="two">
+<h2 id="h-guard">ClipForge AI: try to get a bad answer past my checks</h2>
+<div class="lead">
+<p>ClipForge turns a long video into a captioned vertical short. Whisper transcribes it, an LLM picks the strongest 15 to 60 seconds, and FFmpeg cuts it. A wrong timestamp would ruin the cut, so nothing reaches FFmpeg until it passes these checks.</p>
+<p class="soft">Pick a model response, or edit it yourself. The checks are ported from the project's Python.</p>
+</div>
+</div>
+<div class="pre" id="pre" role="group" aria-label="Example model responses"></div>
+<div class="bench">
+<div><label for="raw">What the model returned</label><textarea id="raw" spellcheck="false"></textarea></div>
+<div>
+<ul class="chk" id="chk"></ul>
+<div class="win" aria-hidden="true"><i></i><em id="len"></em></div>
+<div class="tick" aria-hidden="true"><span style="left:12.5%">15s</span><span style="left:50%">60s</span><span style="right:0;transform:none">clip length</span></div>
+<p class="ver" id="ver" role="status"></p>
+</div>
+</div>
+<div class="links" style="margin-top:14px"><a href="https://github.com/karinapandav/ClipForge-AI">ClipForge code on GitHub</a></div>
+<p class="soft small">Python, faster-whisper, OpenRouter, FFmpeg, Streamlit. A proof of concept: it currently crops to the centre of the frame, so it does not follow a speaker who moves.</p>
+</div>
+</section>
+
+<section class="band" id="work" aria-labelledby="h-work">
+<div class="in">
+<div class="suv">
+<figure><img src="suvidha.jpg" width="1280" height="800" alt="SuvidhaAI home page: a Hindi headline, a box to describe your situation, a voice button, and government schemes arranged around the citizen"></figure>
+<div class="lead">
+<h2 id="h-work">SuvidhaAI finds welfare schemes from a spoken sentence</h2>
+<p>Many people in India qualify for support they never find, because the information is long, scattered and often in English. With SuvidhaAI you say who you are, and it looks for schemes that fit.</p>
+<p><strong>My part in a team of three:</strong></p>
+<ul class="pts">
+<li>Identity and access: OTP login, JWT sessions, user profiles and rate limiting</li>
+<li>Admin panel, with login, password reset and citizen account recovery</li>
+<li>Filtering voice and chat results to the schemes a user is eligible for</li>
+</ul>
+<div class="links"><a href="https://suvidha-ai-two.vercel.app/">Open the site</a><a href="https://github.com/parineetarao/suvidha-ai">Team repository</a></div>
+</div>
+</div>
+<ol class="pipe" style="--n:5">
+<li class="m">Understand<small>speech or text to a profile</small></li>
+<li class="m">Retrieve<small>TF-IDF plus multilingual embeddings</small></li>
+<li>Filter<small>age, income, state, occupation</small></li>
+<li class="m">Rerank<small>LLM compares profile and criteria</small></li>
+<li>Present<small>simple or detailed view</small></li>
+</ol>
+<p class="small soft" style="margin-top:12px;max-width:none">FastAPI, PostgreSQL, Redis, Next.js. 442 schemes in the dataset. Published as “SuvidhaAI: A Dual-Mode Intelligent Welfare Navigation Platform for Indian Citizens”, IJIRT, April 2026.</p>
+
+<div class="more">
+<article class="row">
+<div><h3>AI Resume Analyzer</h3><p class="soft small">React, Node.js, Express, OpenRouter, n8n, Gemini</p><div class="links"><a href="https://frontend-neon-six-93.vercel.app/">Try it live</a><a href="https://github.com/karinapandav/AI_Resume_Analyzer">Code</a></div></div>
+<div><p>Upload a PDF resume and a target role. It returns a score out of 100, detected and missing skills, strengths, weaknesses and suggestions.</p><p>I prototyped it in n8n with Gemini. The free hosting tier was a poor fit for a full n8n server, so I rebuilt the pipeline as an Express API and kept the same output structure. Empty or invalid model responses return a clear error, not a broken page.</p></div>
+</article>
+<article class="row">
+<div><h3>SARA, an assistant with memory</h3><p class="soft small">Python, Streamlit, Groq, Llama 3.1</p><div class="links"><a href="https://github.com/karinapandav/SARA-AI-Assistant">Code</a></div></div>
+<div><p>A personal assistant that stores your preferences and recent conversations, then uses them in its next answer. It can also look for patterns in past conversations and suggest improvements.</p><p>Stored preferences go into every prompt, but only the two latest exchanges do, which keeps prompts short as the history grows.</p></div>
+</article>
+<article class="row">
+<div><h3>NEXUS, a generic ETL pipeline</h3><p class="soft small">PySpark, pandas, Streamlit, Plotly, Docker, GitHub Actions</p><div class="links"><a href="https://github.com/karinapandav/Generic-ETL-Pipeline">Code</a><a href="https://generic-etl-pipeline.streamlit.app/">Demo (may need waking)</a></div></div>
+<div><p>Upload a CSV, TSV, Excel or JSON file, choose how to clean it, and get back clean data with an interactive report. It handles duplicates, missing values, outliers, custom rules and schema validation.</p><p>I led a team of three on this project. Linting and tests run on every push.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="skills" aria-labelledby="h-skills">
+<div class="in">
+<h2 id="h-skills">What I use, and where I used it</h2>
+<table>
+<thead><tr><th scope="col">Skill</th><th scope="col">Tools</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr><th scope="row">Agents and automation</th><td>n8n, tool integrations with Google Calendar, Sheets and Gmail</td><td>Study planner, Resume Analyzer prototype</td></tr>
+<tr><th scope="row">LLM applications</th><td>Groq, OpenRouter, Gemini, prompt design, structured JSON output</td><td>Study planner, ClipForge, Resume Analyzer, SARA</td></tr>
+<tr><th scope="row">Speech and media</th><td>faster-whisper, FFmpeg</td><td>ClipForge</td></tr>
+<tr><th scope="row">Backend</th><td>Node.js, Express, FastAPI, REST APIs, JWT and OTP login</td><td>AIQNova, SuvidhaAI, Resume Analyzer</td></tr>
+<tr><th scope="row">Data</th><td>Python, SQL, MySQL, PostgreSQL, PySpark, pandas</td><td>AIQNova, SuvidhaAI, NEXUS</td></tr>
+<tr><th scope="row">Shipping</th><td>Git, Docker, GitHub Actions, Vercel, Render, Streamlit</td><td>Resume Analyzer, NEXUS</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="about" aria-labelledby="h-about">
+<div class="in">
+<h2 id="h-about">Background</h2>
+<div class="bg">
+<div><h3>AIQNova Private Limited</h3><p class="soft">Developer intern, Mumbai, 2026 to present</p><p>I build and maintain REST APIs for live lending and KYC applications in Node.js and Express. I design MySQL schemas with validation and integrity checks, and help with frontend integration, testing and deployment.</p></div>
+<div><h3>K. J. Somaiya Institute of Technology</h3><p class="soft">B.Tech, AI and Data Science, 2023 to 2027</p><p>CGPA 9.26. Coursework includes machine learning, deep and reinforcement learning, NLP, big data analysis, data structures and algorithms, databases and operating systems.</p></div>
+<div><h3>Certificates</h3><p>Digital Productivity with AI, YuWaah India at UNICEF, July 2025</p><p>Introduction to Programming Using Python, Udemy, July 2025</p><p>Python 3.4.3 Training, Spoken Tutorial, IIT Bombay, May 2025</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+<div class="in">
+<div class="lead"><h2>Have an agent to build? I would like to help.</h2><a class="mail" href="mailto:karinapandav1911@gmail.com">karinapandav1911@gmail.com</a></div>
+<div class="btns"><button class="btn" type="button" id="copy">Copy email</button><a class="btn alt" href="https://www.linkedin.com/in/karinapandav">LinkedIn</a><a class="btn alt" href="https://github.com/karinapandav">GitHub</a></div>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* Study planner: rules taken from the agent's system prompt */
+const TOPICS={
+'ML':['Linear regression','Decision trees','SVM','Clustering','Ensembles','PCA','Model evaluation'],
+'NLP':['Tokenising','TF-IDF','Word vectors','Attention','Transformers','Language models','NER'],
+'DBMS':['ER models','Normal forms','SQL joins','Indexing','Transactions','Locking','Recovery'],
+'OS':['Processes','Scheduling','Deadlocks','Paging','Semaphores','File systems','Disk I/O']};
+$('subs').innerHTML=Object.keys(TOPICS).map((s,i)=>`<label for="s${i}"><input type="checkbox" id="s${i}" value="${s}"${i<3?' checked':''}>${s}</label>`).join('');
+const clock=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
+const build=()=>{
+  const D=+$('days').value,H=+$('hrs').value;
+  const subs=[...document.querySelectorAll('#subs input:checked')].map(i=>i.value);
+  const per=H<3?1:2,len=H/per,learn=Math.round(D*.6),seen={},out=[];
+  let k=0;
+  for(let d=0;d<D;d++){
+    const ses=[];
+    for(let j=0;j<per;j++){
+      const s=subs[k%subs.length],round=Math.floor(k/subs.length);k++;
+      const last=d>=D-2;
+      const type=last?(j?'Quick Review':'Revision'):d<learn?'New Learning':(j?'Practice Test':'Revision');
+      const i=seen[s]||0;
+      let topic;
+      if(type==='New Learning'){topic=TOPICS[s][i%7];seen[s]=i+1}
+      else topic=i?TOPICS[s][round%Math.min(i,7)]:TOPICS[s][0];
+      ses.push({s,topic,type,at:17+j*len,len});
+    }
+    out.push(ses);
+  }
+  return out;
+};
+const render=()=>{
+  $('daysO').textContent=$('days').value;$('hrsO').textContent=$('hrs').value;
+  const none=!document.querySelector('#subs input:checked');
+  $('go').disabled=none;
+  if(none){$('cal').innerHTML='<div class="day" style="grid-column:1/-1"><b>Choose at least one subject to build a plan.</b></div>';$('sum').textContent='';return}
+  const plan=build(),now=new Date();
+  const name=i=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i).toLocaleDateString('en-GB',{weekday:'short'});
+  const cls={'New Learning':'n','Revision':'r','Practice Test':'q','Quick Review':'q'};
+  $('cal').innerHTML=plan.map((ses,i)=>`<div class="day"><b>Day ${i+1} <span>${name(i)}</span></b>${ses.map(x=>`<div class="ses ${cls[x.type]}"><strong>${x.s}: ${x.topic}</strong>${x.type}<br>${clock(x.at)}–${clock(x.at+x.len)}</div>`).join('')}</div>`).join('')+`<div class="day exam"><b>Exam <span>${name(plan.length)}</span></b></div>`;
+  const n=plan.flat().length;
+  $('sum').textContent=`${n} sessions over ${plan.length} days: new topics first, then revision, with only review in the last two days.`;
+};
+let timer=0;
+const run=()=>{
+  clearInterval(timer);render();
+  const f=$('flow'),li=[...f.children];
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cards=[...document.querySelectorAll('#cal .ses')];
+  li.forEach(x=>x.classList.remove('on'));f.classList.add('busy');
+  cards.forEach(c=>c.style.visibility='hidden');
+  let step=0,c=0;
+  timer=setInterval(()=>{
+    if(step<5){li[step++].classList.add('on');return}
+    if(c<cards.length){cards[c++].style.visibility='';return}
+    if(step<8){li[step++].classList.add('on');return}
+    clearInterval(timer);f.classList.remove('busy');
+  },130);
+};
+$('form').addEventListener('input',()=>{clearInterval(timer);$('flow').classList.remove('busy');render()});
+$('form').addEventListener('submit',e=>{e.preventDefault();run()});
+render();
+
+/* ClipForge: port of the validation in src/clip_selector.py */
+const good={start_time:53.16,end_time:68.28,score:9.1,hook:'SEAL Training: The Bed Inspection That Built Discipline',reason:'Strong hook, credibility and standalone insight.'};
+const J=o=>JSON.stringify(o,null,2);
+const {reason,...noReason}=good;
+const CASES=[
+['Wrapped in chatter','Sure! Here is the best clip:\n\n```json\n'+J(good)+'\n```\n\nLet me know if you want another.'],
+['Clean answer',J(good)],
+['Missing field',J(noReason)],
+['Clip too long',J({...good,end_time:147.4})],
+['Ends before it starts',J({...good,start_time:68.28,end_time:53.16})],
+['Cut off midway',J(good).slice(0,118)],
+['No JSON at all','I think the part about making your bed is the strongest moment.']];
+const NAMES=['Response is not empty','Contains a JSON object','JSON parses','All five fields present','Start comes before end','Length is 15 to 60 seconds'];
+const check=text=>{
+  const t=text.trim();let r=null;
+  const fail=(at,msg)=>({at,msg,r});
+  if(!t)return fail(0,'LLM returned an empty response.');
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a<0||b<0)return fail(1,'LLM response did not contain a JSON object.');
+  try{r=JSON.parse(t.slice(a,b+1))}catch(e){return fail(2,'LLM returned invalid JSON.')}
+  const miss=['start_time','end_time','score','hook','reason'].filter(f=>!(f in r));
+  if(miss.length)return fail(3,'LLM response is missing fields: '+miss.join(', '));
+  if(typeof r.start_time!=='number'||typeof r.end_time!=='number')return fail(4,'Timestamps must be numbers.');
+  if(r.start_time>=r.end_time)return fail(4,'LLM returned invalid clip timestamps.');
+  const d=r.end_time-r.start_time;
+  if(d<15||d>60)return fail(5,`LLM selected a clip of ${d.toFixed(2)} seconds. Expected 15-60 seconds.`);
+  return {at:6,r};
+};
+const show=()=>{
+  const v=check($('raw').value),ok=v.at===6;
+  $('chk').innerHTML=NAMES.map((n,i)=>`<li class="${i<v.at?'':i===v.at?'no':'idle'}"><span>${n}</span><b>${i<v.at?'Pass':i===v.at?'Stopped':'Not reached'}</b></li>`).join('');
+  $('ver').className='ver'+(ok?'':' no');
+  $('ver').textContent=ok?`Sent to FFmpeg: cut ${v.r.start_time}s to ${v.r.end_time}s`:v.msg;
+  const d=v.r?Number(v.r.end_time)-Number(v.r.start_time):0;
+  $('len').style.width=(d>0?Math.min(100,d/1.2):0)+'%';
+};
+$('pre').innerHTML=CASES.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${esc(c[0])}</button>`).join('');
+const press=i=>document.querySelectorAll('#pre button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('raw').value=CASES[+b.dataset.i][1];press(+b.dataset.i);show()});
+$('raw').addEventListener('input',()=>{press(-1);show()});
+$('raw').value=CASES[0][1];show();
+
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('karinapandav1911@gmail.com');$('copy').textContent='Copied'}
+  catch(e){$('copy').textContent='Select the address to copy'}
+  setTimeout(()=>{$('copy').textContent='Copy email'},2000);
+});
+}
+</script>
+</body>
+</html>
