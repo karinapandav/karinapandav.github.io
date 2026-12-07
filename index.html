@@ -29,16 +29,16 @@ body{margin:0;background:var(--deep);color:var(--ink);font:400 17px/1.55 Archivo
 h1,h2,h3,p,ul,ol,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 h1,h2,.big{font-weight:900;font-stretch:125%;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-h2{font-size:clamp(34px,5.3vw,78px)}
-h3{font-size:clamp(25px,2.5vw,34px);font-weight:850;font-stretch:115%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,2.9vw,40px)}
+h3{font-size:clamp(20px,1.6vw,23px);font-weight:850;font-stretch:115%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 p{max-width:60ch;text-wrap:pretty}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.sheet{position:relative;padding:clamp(60px,8vw,124px) var(--pad);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:calc(-1*clamp(26px,4vw,56px))}
-.sheet:not(:last-child){padding-bottom:calc(clamp(60px,8vw,124px) + clamp(26px,4vw,56px))}
-.lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45}
-.intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+.sheet{position:relative;padding:clamp(44px,5.4vw,82px) var(--pad);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:calc(-1*clamp(26px,4vw,56px))}
+.sheet:not(:last-child){padding-bottom:calc(clamp(44px,5.4vw,82px) + clamp(26px,4vw,56px))}
+.lede{font-size:clamp(16px,1.3vw,18px);line-height:1.45}
+.intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(22px,2.6vw,36px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:99px;border:2px solid transparent;font-weight:750;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-3px)}
 .btn:active{transform:none}
@@ -61,9 +61,9 @@ nav svg{width:34px;height:34px}
 .tags span{justify-self:start;padding:5px 13px;border-radius:99px;font-weight:700;font-size:clamp(13px,1.2vw + 8px,15px);white-space:nowrap;color:var(--ink);background:var(--pink)}
 .tags span+span{background:var(--ink);color:#fff;justify-self:end}
 .pause{position:absolute;right:var(--pad);top:12px;min-height:44px;padding:6px 16px;border:0;border-radius:99px;background:#04150fd9;color:#fff;font-size:15px;font-weight:600}
-h1{font-size:min(10.2vw,146px);white-space:nowrap;line-height:.9;letter-spacing:-.05em;padding:clamp(18px,2.4vw,34px) var(--pad) 0}
+h1{font-size:clamp(38px,5.2vw,74px);white-space:nowrap;line-height:1;letter-spacing:-.04em;padding:clamp(18px,2.4vw,34px) var(--pad) 0}
 .foot{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center;padding:clamp(16px,2vw,28px) var(--pad) 0}
-.foot p{font-size:clamp(20px,2.2vw,31px);line-height:1.2;font-weight:600;max-width:25em}
+.foot p{font-size:clamp(17px,1.5vw,21px);line-height:1.35;font-weight:600;max-width:25em}
 .foot p span{color:var(--mint);display:block}
 .foot .btn{background:var(--mint);color:var(--ink)}
 .foot .btn.o{background:transparent;color:#fff;border-color:#fff}
@@ -162,10 +162,10 @@ textarea{width:100%;height:100%;min-height:330px;resize:none;font:16px/1.5 ui-mo
 
 /* suvidha */
 .suv{background:var(--saf)}
-.say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;background:#fff3e2;border-radius:30px;padding:clamp(22px,3vw,44px);position:relative;z-index:1}
-.mic{width:clamp(74px,9vw,130px);aspect-ratio:1;border-radius:50%;background:#0c6b40;display:grid;place-items:center;box-shadow:0 0 0 12px #0c6b4033,0 0 0 26px #0c6b401c}
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(34px,4vw,52px);align-items:center;background:#fff3e2;border-radius:30px;padding:clamp(22px,3vw,44px);position:relative;z-index:1}
+.mic{width:clamp(60px,6vw,84px);aspect-ratio:1;border-radius:50%;background:#0c6b40;display:grid;place-items:center;box-shadow:0 0 0 12px #0c6b4033,0 0 0 26px #0c6b401c}
 .mic svg{width:46%;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
-.say q{display:block;font-size:clamp(23px,3.1vw,46px);font-weight:750;line-height:1.14;letter-spacing:-.02em;quotes:"“" "”";text-wrap:balance}
+.say q{display:block;font-size:clamp(18px,1.9vw,27px);font-weight:750;line-height:1.14;letter-spacing:-.02em;quotes:"“" "”";text-wrap:balance}
 .say mark{background:#ffc98f;color:inherit;border-radius:8px;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:center;margin-top:clamp(30px,4vw,56px)}
 .frame{border-radius:20px;border:3px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:14px 14px 0 #04150f;rotate:-1.2deg;transition:rotate .4s}
@@ -204,7 +204,7 @@ textarea{width:100%;height:100%;min-height:330px;resize:none;font:16px/1.5 ui-mo
 .who button{min-height:48px;padding:6px 20px;border-radius:99px;border:2px solid #4c7765;background:transparent;font-weight:650}
 .who button:hover{border-color:var(--mint)}
 .who button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-.cloud{display:flex;flex-wrap:wrap;gap:.04em .42em;font-weight:900;font-stretch:118%;font-size:clamp(25px,4vw,60px);line-height:1.16;letter-spacing:-.03em}
+.cloud{display:flex;flex-wrap:wrap;gap:.1em .9em;font-weight:900;font-stretch:118%;font-size:clamp(18px,1.9vw,27px);line-height:1.5;letter-spacing:-.02em}
 .cloud li{transition:color .25s,font-stretch .25s}
 .cloud li.off{color:#47705f}
 .cloud li.hit{color:var(--mint)}
@@ -213,10 +213,10 @@ textarea{width:100%;height:100%;min-height:330px;resize:none;font:16px/1.5 ui-mo
 .abt{background:var(--pink)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:clamp(28px,4vw,54px)}
 .cols>div{background:#fff;border-radius:28px;padding:clamp(22px,2.4vw,34px);display:grid;gap:12px;align-content:start}
-.cols .big{font-size:clamp(50px,6.4vw,94px);letter-spacing:-.05em}
-.end{background:var(--mint);min-height:62svh;display:grid;align-content:space-between;gap:44px}
-.end h2{font-size:clamp(42px,8.6vw,132px)}
-.mail{font-size:clamp(19px,2.9vw,42px);font-weight:800;overflow-wrap:anywhere}
+.cols .big{font-size:clamp(32px,3.2vw,44px);letter-spacing:-.05em}
+.end{background:var(--mint);display:grid;align-content:space-between;gap:44px}
+.end h2{font-size:clamp(28px,3.8vw,54px)}
+.mail{font-size:clamp(17px,1.6vw,22px);font-weight:800;overflow-wrap:anywhere}
 .end .btn{background:var(--ink);color:#fff}
 .end .btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
 
@@ -293,19 +293,19 @@ nav a:nth-child(5){display:none}
 <section class="sheet plan" id="planner">
 <div class="intro">
 <h2>An agent that plans your exams</h2>
-<p class="lede">Give it an exam date, your subjects and your free hours. One step is a model. The other seven are the workflow I built around it, from form to calendar.</p>
+<p class="lede">Give it an exam date and your free hours. It fills your calendar.</p>
 </div>
 <div class="graph" id="graph">
 <svg class="w" id="wires" aria-hidden="true"></svg>
 <ol class="nodes" id="nodes">
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Form<small>exam details</small></li>
-<li class="node m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>AI agent<small>writes the plan</small></li>
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3C5 3 7 11 3 12c4 1 2 9 5 9M16 3c3 0 1 8 5 9-4 1-2 9-5 9"/></svg>Parse<small>rejects bad JSON</small></li>
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg>Loop<small>each session</small></li>
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></svg>Calendar<small>creates events</small></li>
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Build<small>rows and email</small></li>
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M10 3v18"/></svg>Sheets<small>logs the plan</small></li>
-<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg>Gmail<small>sends it to you</small></li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Form</li>
+<li class="node m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>AI agent</li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3C5 3 7 11 3 12c4 1 2 9 5 9M16 3c3 0 1 8 5 9-4 1-2 9-5 9"/></svg>Parse</li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg>Loop</li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></svg>Calendar</li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Build</li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M10 3v18"/></svg>Sheets</li>
+<li class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg>Gmail</li>
 </ol>
 </div>
 <div class="app">
@@ -318,7 +318,7 @@ nav a:nth-child(5){display:none}
 <div class="cal" id="cal"></div>
 </div>
 <div class="under">
-<p><span id="sum" role="status"></span> This page replays the agent's planning rules in your browser. The real workflow runs in n8n, uses an LLM on Groq, and writes to Google Calendar.</p>
+<p><span id="sum" role="status"></span> A browser replay of my n8n workflow's planning rules.</p>
 <div class="links"><a class="btn" href="https://github.com/karinapandav/AI_Study_Planner_Agent">See the workflow</a></div>
 </div>
 </section>
@@ -326,7 +326,7 @@ nav a:nth-child(5){display:none}
 <section class="sheet clip" id="clipforge">
 <div class="intro">
 <h2>Try to sneak a bad answer past me</h2>
-<p class="lede">ClipForge AI turns a long video into a captioned short. Whisper transcribes, an LLM picks the moment, FFmpeg cuts it. Nothing is cut until the model's answer passes every check.</p>
+<p class="lede">ClipForge AI turns long videos into shorts. Nothing is cut until the model's answer passes every check.</p>
 </div>
 <div class="pick" id="pick" role="group" aria-label="Example model responses"></div>
 <div class="desk">
@@ -350,13 +350,13 @@ nav a:nth-child(5){display:none}
 </div>
 </div>
 <div class="wave" id="wave"><div class="bars" id="bars" aria-hidden="true"></div><div class="ax"><span>0s</span><span>40s</span><span>80s</span><span>120s</span><span>160s</span></div></div>
-<div class="links"><a class="btn" href="https://github.com/karinapandav/ClipForge-AI">ClipForge code</a><p>The checks are ported from the project's Python. ClipForge is a proof of concept: it crops to the centre, so it does not follow a moving speaker.</p></div>
+<div class="links"><a class="btn" href="https://github.com/karinapandav/ClipForge-AI">ClipForge code</a><p>Proof of concept. Checks ported from its Python code.</p></div>
 </section>
 
 <section class="sheet suv" id="work">
 <div class="intro">
 <h2>Say who you are. Find what you are owed.</h2>
-<p class="lede">SuvidhaAI helps people in India find government welfare schemes by speaking, instead of reading pages of eligibility rules.</p>
+<p class="lede">SuvidhaAI finds government welfare schemes from a spoken sentence.</p>
 </div>
 <div class="say"><div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div>
 <q>I am a <mark>farmer</mark> from <mark>Maharashtra</mark>. My <mark>income is limited</mark>, and I want to know what schemes might help me.</q></div>
@@ -372,14 +372,14 @@ nav a:nth-child(5){display:none}
 <div class="mine">
 <h3>What I built, in a team of three</h3>
 <ul>
-<li>OTP login, JWT sessions, user profiles and rate limiting</li>
-<li>Admin panel, password reset and citizen account recovery</li>
-<li>Eligibility filtering, so voice and chat search show only schemes a user qualifies for</li>
+<li>OTP login and user profiles</li>
+<li>Admin panel and account recovery</li>
+<li>Eligibility filtering for voice and chat search</li>
 </ul>
 <div class="links"><a class="btn" href="https://suvidha-ai-two.vercel.app/">Open SuvidhaAI</a><a class="btn o" href="https://github.com/parineetarao/suvidha-ai">Team code</a></div>
 </div>
 </div>
-<div class="paper"><p>Published in IJIRT, April 2026: “SuvidhaAI: A Dual-Mode Intelligent Welfare Navigation Platform for Indian Citizens”</p><p>442 schemes in the dataset. FastAPI, PostgreSQL, Redis, Next.js.</p></div>
+<div class="paper"><p>Published in IJIRT, April 2026</p><p>442 schemes in the dataset</p></div>
 </section>
 
 <section class="sheet more" id="more">
@@ -392,7 +392,7 @@ nav a:nth-child(5){display:none}
 <g fill="none" stroke-width="32" stroke-linecap="round"><path d="M372 270a104 104 0 1 1 196 0" stroke="#fff"/><path d="M372 270a104 104 0 0 1 150-124" stroke="#04150f"/></g><path d="M470 234l46-68" stroke="#04150f" stroke-width="11" stroke-linecap="round"/><circle cx="470" cy="234" r="17" fill="#04150f"/>
 <g><rect x="392" y="316" width="156" height="20" rx="10" fill="#fff"/><rect x="416" y="348" width="108" height="20" rx="10" fill="#2fe39b"/></g>
 </svg>
-<div><h3>AI Resume Analyzer</h3><p>Upload a PDF and a target role. Get a score, the skills it found, the skills you are missing and what to fix.</p><p>I prototyped it in n8n with Gemini, then rebuilt it as an Express API when free hosting could not comfortably run a full n8n server.</p><p class="use">React, Node.js, Express, OpenRouter, n8n, Gemini</p><div class="links"><a class="btn" href="https://frontend-neon-six-93.vercel.app/">Try it live</a><a class="btn o" href="https://github.com/karinapandav/AI_Resume_Analyzer">Code</a></div></div>
+<div><h3>AI Resume Analyzer</h3><p>Upload a PDF and a target role. Get a score, your missing skills and what to fix.</p><p class="use">React, Node.js, Express, OpenRouter, n8n, Gemini</p><div class="links"><a class="btn" href="https://frontend-neon-six-93.vercel.app/">Try it live</a><a class="btn o" href="https://github.com/karinapandav/AI_Resume_Analyzer">Code</a></div></div>
 </article>
 <article class="card" style="--b:var(--sky)">
 <svg viewBox="0 0 600 320" aria-hidden="true">
@@ -404,17 +404,17 @@ nav a:nth-child(5){display:none}
 <rect x="28" y="152" width="138" height="62" rx="31" fill="#ff9fbe"/><path d="M60 183h60" stroke="#04150f" stroke-width="11" stroke-linecap="round"/>
 <path d="M190 320v-84a110 110 0 0 1 220 0v84z" fill="#04150f"/><rect x="216" y="196" width="168" height="82" rx="41" fill="#f7fbf9"/><circle cx="264" cy="237" r="14" fill="#04150f"/><circle cx="336" cy="237" r="14" fill="#04150f"/><path d="M286 252q14 12 28 0" stroke="#04150f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M300 126V96" stroke="#04150f" stroke-width="9"/><circle cx="300" cy="86" r="15" fill="#2fe39b"/>
 </svg>
-<div><h3>SARA remembers you</h3><p>An assistant that stores your preferences and recent conversations, uses them in its next answer, and looks for patterns over time. Only the two latest exchanges enter each prompt, so prompts stay short.</p><p class="use">Python, Streamlit, Groq, Llama 3.1</p><div class="links"><a class="btn" href="https://github.com/karinapandav/SARA-AI-Assistant">Code</a></div></div>
+<div><h3>SARA remembers you</h3><p>An assistant that uses your preferences and recent chats in its next answer.</p><p class="use">Python, Streamlit, Groq, Llama 3.1</p><div class="links"><a class="btn" href="https://github.com/karinapandav/SARA-AI-Assistant">Code</a></div></div>
 </article>
 <article class="card" style="--b:var(--sun)">
 <svg viewBox="0 0 600 320" id="etl" aria-hidden="true"></svg>
-<div><h3>NEXUS cleans messy data</h3><p>Upload a CSV, Excel or JSON file and get back clean data with an interactive report. It handles duplicates, gaps, outliers and schema checks. I led the team of three, and tests run on every push.</p><p class="use">PySpark, pandas, Streamlit, Docker, GitHub Actions</p><div class="links"><a class="btn" href="https://github.com/karinapandav/Generic-ETL-Pipeline">Code</a><a class="btn o" href="https://generic-etl-pipeline.streamlit.app/">Demo (may need waking)</a></div></div>
+<div><h3>NEXUS cleans messy data</h3><p>Upload a messy file, get clean data and a report. I led the team of three.</p><p class="use">PySpark, pandas, Streamlit, Docker, GitHub Actions</p><div class="links"><a class="btn" href="https://github.com/karinapandav/Generic-ETL-Pipeline">Code</a><a class="btn o" href="https://generic-etl-pipeline.streamlit.app/">Demo</a></div></div>
 </article>
 </div>
 </section>
 
 <section class="sheet skl" id="skills">
-<div class="intro"><h2>Pick a project, see what it took</h2><p class="lede">Every skill here was used in something on this page.</p></div>
+<div class="intro"><h2>Pick a project, see what it took</h2></div>
 <div class="who" id="who" role="group" aria-label="Show skills by project"></div>
 <ul class="cloud" id="cloud"></ul>
 </section>
@@ -422,9 +422,9 @@ nav a:nth-child(5){display:none}
 <section class="sheet abt" id="about">
 <h2>Student, intern, published author</h2>
 <div class="cols">
-<div><p class="big">9.26</p><h3>CGPA so far</h3><p>B.Tech in Artificial Intelligence and Data Science at K. J. Somaiya Institute of Technology, Mumbai. Class of 2027.</p><p>Coursework includes machine learning, deep and reinforcement learning, NLP, big data, algorithms, databases and operating systems.</p></div>
-<div><p class="big">Live</p><h3>Intern at AIQNova</h3><p>Developer intern in Mumbai since September 2026.</p><p>I build REST APIs for live lending and KYC applications in Node.js and Express, design MySQL schemas with integrity checks, and help with integration, testing and deployment.</p></div>
-<div><p class="big">2026</p><h3>First paper published</h3><p>On SuvidhaAI, in IJIRT.</p><p>Certificates: Digital Productivity with AI (YuWaah India at UNICEF), Introduction to Programming Using Python (Udemy), Python 3.4.3 Training (Spoken Tutorial, IIT Bombay), all 2025.</p></div>
+<div><p class="big">9.26</p><h3>CGPA so far</h3><p>B.Tech in AI and Data Science, K. J. Somaiya Institute of Technology. Class of 2027.</p></div>
+<div><p class="big">Live</p><h3>Intern at AIQNova</h3><p>Building lending and KYC APIs in Node.js and MySQL since September 2026.</p></div>
+<div><p class="big">2026</p><h3>First paper published</h3><p>On SuvidhaAI, in the journal IJIRT.</p></div>
 </div>
 </section>
 </main>
@@ -553,7 +553,7 @@ const render=()=>{
   const plan=build(),now=new Date();
   const name=i=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i).toLocaleDateString('en-GB',{weekday:'short'});
   $('cal').innerHTML=plan.map((ses,i)=>`<div class="day"><b>Day ${i+1} <span>${name(i)}</span></b>${ses.map(x=>`<div class="ses ${KIND[x.type]}" style="--c:${TINT[x.s]}"><strong>${x.s}: ${x.topic}</strong>${x.type}<br>${clock(x.at)}–${clock(x.at+x.len)}</div>`).join('')}</div>`).join('')+`<div class="day exam" style="--s7:${7-plan.length%7};--s4:${4-plan.length%4};--s2:${2-plan.length%2}"><b>Exam <span>${name(plan.length)}</span></b><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 32l15 15L52 14"/></svg></div>`;
-  $('sum').textContent=`${plan.flat().length} sessions over ${plan.length} days: new topics first, then revision, with only review in the last two days.`;
+  $('sum').textContent=`${plan.flat().length} sessions over ${plan.length} days.`;
 };
 const nodes=[...$('nodes').children];
 const wires=()=>{
